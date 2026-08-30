@@ -1,3 +1,5 @@
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -48,6 +50,13 @@ public class Main {
             }
 
             System.out.printf("Seu IMC é %.2f%n", tableimc);
+            try {
+                FileWriter arquivo = new FileWriter("historico.txt", true);
+                arquivo.write("Peso: " + weight + " | Altura: " + height + " | IMC: " + tableimc + "\n");
+                arquivo.close();
+            } catch (IOException e) {
+                System.out.println("Erro ao salvar histórico: " + e.getMessage());
+            }
             System.out.print("Deseja calcular novamente? (sim/não): ");
             continuar = scanner.next();
         }
